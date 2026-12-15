@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { usePlanner } from '../context/PlannerContext';
 import { Modal } from '../components/ui/Modal';
+import { PWAInstallButton } from '../components/ui/PWAInstallButton';
 import { readAndCompressImage } from '../utils/storage';
 import type { CurrencyCode, DateFormatOption, ThemeId } from '../types/planner';
 
@@ -354,6 +355,19 @@ export const SettingsPage: React.FC = () => {
             ))}
           </div>
         </div>
+      </section>
+
+      {/* INSTALL AS APP (PWA) */}
+      <section className="planner-card rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="space-y-1">
+          <h3 className="font-editorial text-xl font-semibold text-[var(--text-primary)]">
+            Install as an App
+          </h3>
+          <p className="text-xs text-[var(--text-muted)] max-w-xl leading-relaxed">
+            Add My Dream Planner 2027 to your phone home screen or desktop so it opens full-screen like a native app and keeps working offline.
+          </p>
+        </div>
+        <PWAInstallButton variant="card" />
       </section>
 
       {/* DATA BACKUP, INSPIRATION & RESET */}

@@ -6,6 +6,7 @@ import { TopHeader } from './components/layout/TopHeader';
 import { GlobalSearchModal } from './components/layout/GlobalSearchModal';
 import { Onboarding } from './components/layout/Onboarding';
 import { CelebrationBurst } from './components/ui/CelebrationBurst';
+import { OfflineIndicator } from './components/ui/OfflineIndicator';
 
 import { HomeDashboard } from './pages/HomeDashboard';
 import { GoalsPage } from './pages/GoalsPage';
@@ -105,6 +106,7 @@ export default function App() {
   return (
     <PlannerProvider>
       <PlannerShell />
+      <OfflineIndicator />
     </PlannerProvider>
   );
 }

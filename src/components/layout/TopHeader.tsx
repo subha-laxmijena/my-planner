@@ -17,6 +17,7 @@ import {
   getTodayISO,
 } from '../../utils/plannerMath';
 import type { ThemeId } from '../../types/planner';
+import { PWAInstallButton } from '../ui/PWAInstallButton';
 
 interface TopHeaderProps {
   onOpenMobileMenu: () => void;
@@ -147,14 +148,16 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
           </div>
         </div>
 
-        {/* Right: Functional Search, Notifications, Theme/Settings, Avatar */}
+        {/* Right: Install App, Search, Notifications, Theme/Settings, Avatar */}
         <div className="flex items-center gap-0.5 sm:gap-2 shrink-0">
+          <PWAInstallButton variant="header" />
+
           <button
             type="button"
             onClick={onOpenSearch}
             aria-label="Search planner"
             title="Search planner"
-            className="p-2 sm:p-2.5 rounded-xl text-[var(--text-secondary)] hover:text-[var(--accent-primary)] hover:bg-[var(--bg-muted)] transition-colors"
+            className="p-1.5 sm:p-2.5 rounded-xl text-[var(--text-secondary)] hover:text-[var(--accent-primary)] hover:bg-[var(--bg-muted)] transition-colors"
           >
             <Search className="w-[18px] h-[18px]" />
           </button>
@@ -225,8 +228,8 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
             )}
           </div>
 
-          {/* Theme quick switcher */}
-          <div className="relative" ref={themeRef}>
+          {/* Theme quick switcher (desktop/tablet; mobile users access themes via avatar -> Settings) */}
+          <div className="relative hidden sm:block" ref={themeRef}>
             <button
               type="button"
               onClick={() => {
@@ -236,7 +239,7 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
               aria-label="Switch theme"
               aria-expanded={themeOpen}
               title="Switch theme"
-              className="p-2.5 rounded-xl text-[var(--text-secondary)] hover:text-[var(--accent-primary)] hover:bg-[var(--bg-muted)] transition-colors"
+              className="p-1.5 sm:p-2.5 rounded-xl text-[var(--text-secondary)] hover:text-[var(--accent-primary)] hover:bg-[var(--bg-muted)] transition-colors"
             >
               <Palette className="w-[18px] h-[18px]" />
             </button>
