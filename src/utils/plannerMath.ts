@@ -552,3 +552,47 @@ export function calculateMonthlyOverviewStats(
   };
 }
 
+export interface MonthCalendarDayCell {
+  iso: string;
+  day: number;
+}
+
+export interface MonthCalendarGrid {
+  weekdays: readonly string[];
+  leadingBlanks: number;
+  days: MonthCalendarDayCell[];
+}
+
+const WEEKDAYS_MONDAY = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'] as const;
+const WEEKDAYS_SUNDAY = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'] as const;
+
+/**
+ * Builds the aligned calendar day cells for a YYYY-MM month with leading blank spacers
+ * matching the user's preferred start of week (Monday or Sunday).
+ */
+export function buildMonthCalendarCells(
+  monthKey: string,
+  weekStartsOn: 'Monday' | 'Sunday' = 'Monday'
+): MonthCalendarGrid {
+  const [y, m] = monthKey.split('-').map(Number);
+  const weekdays = weekStartsOn === 'Monday' ? WEEKDAYS_MONDAY : WEEKDAYS_SUNDAY;
+  if (!y || !m || m < 1 || m > 12) {
+    return { weekdays, leadingBlanks: 0, days: [] };
+  }
+
+  const firstDow = new Date(y, m - 1, 1).getDay(); // 0=Sun..6=Sat
+  const leadingBlanks =
+    weekStartsOn === 'Monday' ? (firstDow === 0 ? 6 : firstDow - 1) : firstDow;
+  const daysInMonth = new Date(y, m, 0).getDate();
+
+  const days: MonthCalendarDayCell[] = [];
+  for (let day = 1; day <= daysInMonth; day += 1) {
+    days.push({
+      iso: `${monthKey}-${String(day).padStart(2, '0')}`,
+      day,
+    });
+  }
+
+  return { weekdays, leadingBlanks, days };
+}
+

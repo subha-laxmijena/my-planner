@@ -12,6 +12,7 @@ import {
   formatMonthYearHeading,
   getMonthWeeks,
   calculateMonthlyOverviewStats,
+  buildMonthCalendarCells,
 } from './plannerMath';
 
 test('getTimeBasedGreeting returns accurate greeting by hour', () => {
@@ -235,3 +236,28 @@ test('calculateMonthlyOverviewStats aggregates priorities, milestones, weeks, an
   assert.equal(stats.habitCheckinsCount, 2);
   assert.equal(stats.monthlyExpenses, 2400);
 });
+
+test('buildMonthCalendarCells aligns month grids accurately for Monday/Sunday starts and leap years', () => {
+  // December 2026 starts on Tuesday => 1 leading blank when week starts Monday
+  const dec2026 = buildMonthCalendarCells('2026-12', 'Monday');
+  assert.deepEqual([...dec2026.weekdays], ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su']);
+  assert.equal(dec2026.leadingBlanks, 1);
+  assert.equal(dec2026.days.length, 31);
+  assert.equal(dec2026.days[0].iso, '2026-12-01');
+  assert.equal(dec2026.days[14].iso, '2026-12-15');
+
+  // January 2027 starts on Friday => 4 leading blanks on Monday-first, 5 on Sunday-first
+  const jan2027Mon = buildMonthCalendarCells('2027-01', 'Monday');
+  assert.equal(jan2027Mon.leadingBlanks, 4);
+  assert.equal(jan2027Mon.days.length, 31);
+
+  const jan2027Sun = buildMonthCalendarCells('2027-01', 'Sunday');
+  assert.equal(jan2027Sun.weekdays[0], 'Su');
+  assert.equal(jan2027Sun.leadingBlanks, 5);
+
+  // February 2028 leap year => 29 days
+  const feb2028 = buildMonthCalendarCells('2028-02', 'Monday');
+  assert.equal(feb2028.days.length, 29);
+  assert.equal(feb2028.days[28].iso, '2028-02-29');
+});
+

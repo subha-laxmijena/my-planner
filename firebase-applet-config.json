@@ -3,6 +3,7 @@
   "appId": "1:149349349583:web:2e80a03c80f237da4a5fba",
   "apiKey": "AIzaSyA20_nBSxA8hrDMzoIONABBNSM2VPOrD5E",
   "authDomain": "applied-expanse-l5zxv.firebaseapp.com",
+  "firestoreDatabaseId": "ai-studio-mydreamplanner20-68d7cffd-d0d8-4d15-97f3-33448b30a791",
   "storageBucket": "applied-expanse-l5zxv.firebasestorage.app",
   "messagingSenderId": "149349349583",
   "measurementId": "",

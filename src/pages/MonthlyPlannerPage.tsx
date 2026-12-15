@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { usePlanner } from '../context/PlannerContext';
 import { CircularProgress } from '../components/ui/CircularProgress';
+import { MonthlyCalendarPanel } from '../components/planner/MonthlyCalendarPanel';
 import {
   MONTH_SHORT_NAMES,
   calculateMonthlyOverviewStats,
@@ -394,6 +395,14 @@ export const MonthlyPlannerPage: React.FC = () => {
           );
         })}
       </nav>
+
+      {/* Interactive Monthly Calendar Grid + Inline Add Event Panel */}
+      <MonthlyCalendarPanel
+        selectedMonth={selectedMonth}
+        onChangeMonth={setSelectedMonth}
+        milestones={plan.keyDates}
+        goalsInMonth={goalsInMonth}
+      />
 
       {/* Hero Row: Monthly Theme & Intention + Completion Ring & Live Cross-Section Metrics */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
