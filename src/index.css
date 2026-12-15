@@ -1,0 +1,245 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --color-burgundy: #4B1038;
+  --color-wine: #67143F;
+  --color-raspberry: #A51D65;
+  --color-magenta: #D52B88;
+  --color-vibrant: #EA4DAB;
+  --color-rose-soft: #F28CCB;
+  --color-blush-pale: #FCE3F1;
+  --color-pink-light: #FFF0F7;
+  --color-lavender-muted: #C8A4D9;
+}
+
+/* ============================================================================
+   THREE COORDINATED LUXURY PINK / BURGUNDY THEMES
+   ============================================================================ */
+
+:root,
+[data-theme="default-pink"] {
+  --bg-canvas: #FFF0F7;
+  --bg-canvas-accent-1: rgba(242, 140, 203, 0.22);
+  --bg-canvas-accent-2: rgba(200, 164, 217, 0.2);
+  --bg-surface: #FFFFFF;
+  --bg-surface-soft: #FFF7FB;
+  --bg-surface-elevated: rgba(255, 255, 255, 0.92);
+  --bg-muted: #FCE3F1;
+  --bg-sidebar-from: #4B1038;
+  --bg-sidebar-via: #67143F;
+  --bg-sidebar-to: #4B1038;
+  --sidebar-text: #FCE3F1;
+  --sidebar-text-muted: rgba(252, 227, 241, 0.68);
+  --sidebar-active-bg: linear-gradient(135deg, #D52B88 0%, #EA4DAB 100%);
+  --sidebar-active-text: #FFFFFF;
+  --sidebar-hover-bg: rgba(242, 140, 203, 0.16);
+  --sidebar-border: rgba(242, 140, 203, 0.18);
+
+  --text-primary: #3A0C2B;
+  --text-secondary: #6E3357;
+  --text-muted: #8C5678;
+
+  --border-subtle: rgba(165, 29, 101, 0.13);
+  --border-strong: rgba(165, 29, 101, 0.28);
+
+  --accent-primary: #A51D65;
+  --accent-bright: #D52B88;
+  --accent-vibrant: #EA4DAB;
+  --accent-soft: #F28CCB;
+  --accent-tint: #FCE3F1;
+  --accent-lavender: #C8A4D9;
+  --accent-text-on-fill: #FFFFFF;
+
+  --card-shadow: 0 6px 24px -8px rgba(75, 16, 56, 0.08);
+  --card-shadow-hover: 0 14px 32px -10px rgba(103, 20, 63, 0.14);
+  --input-bg: #FFFFFF;
+}
+
+[data-theme="dark-burgundy"] {
+  --bg-canvas: #27081D;
+  --bg-canvas-accent-1: rgba(165, 29, 101, 0.24);
+  --bg-canvas-accent-2: rgba(200, 164, 217, 0.12);
+  --bg-surface: #3B0E2C;
+  --bg-surface-soft: #4B1038;
+  --bg-surface-elevated: rgba(59, 14, 44, 0.94);
+  --bg-muted: #5A1542;
+  --bg-sidebar-from: #220619;
+  --bg-sidebar-via: #390B2A;
+  --bg-sidebar-to: #220619;
+  --sidebar-text: #FFF0F7;
+  --sidebar-text-muted: rgba(242, 140, 203, 0.68);
+  --sidebar-active-bg: linear-gradient(135deg, #D52B88 0%, #EA4DAB 100%);
+  --sidebar-active-text: #FFFFFF;
+  --sidebar-hover-bg: rgba(234, 77, 171, 0.16);
+  --sidebar-border: rgba(242, 140, 203, 0.16);
+
+  --text-primary: #FFF0F7;
+  --text-secondary: #F2C9E2;
+  --text-muted: #C899BA;
+
+  --border-subtle: rgba(242, 140, 203, 0.18);
+  --border-strong: rgba(242, 140, 203, 0.36);
+
+  --accent-primary: #EA4DAB;
+  --accent-bright: #F28CCB;
+  --accent-vibrant: #EA4DAB;
+  --accent-soft: #D52B88;
+  --accent-tint: rgba(213, 43, 136, 0.22);
+  --accent-lavender: #C8A4D9;
+  --accent-text-on-fill: #FFFFFF;
+
+  --card-shadow: 0 10px 28px -8px rgba(10, 2, 8, 0.45);
+  --card-shadow-hover: 0 16px 36px -8px rgba(10, 2, 8, 0.6);
+  --input-bg: #2F0A23;
+}
+
+[data-theme="soft-blush"] {
+  --bg-canvas: #FFF9FC;
+  --bg-canvas-accent-1: rgba(252, 227, 241, 0.55);
+  --bg-canvas-accent-2: rgba(200, 164, 217, 0.16);
+  --bg-surface: #FFFFFF;
+  --bg-surface-soft: #FFF4F9;
+  --bg-surface-elevated: rgba(255, 255, 255, 0.96);
+  --bg-muted: #FCEAF4;
+  --bg-sidebar-from: #FCE3F1;
+  --bg-sidebar-via: #F9D4E9;
+  --bg-sidebar-to: #FCE3F1;
+  --sidebar-text: #4B1038;
+  --sidebar-text-muted: #7C3D63;
+  --sidebar-active-bg: linear-gradient(135deg, #A51D65 0%, #D52B88 100%);
+  --sidebar-active-text: #FFFFFF;
+  --sidebar-hover-bg: rgba(165, 29, 101, 0.09);
+  --sidebar-border: rgba(165, 29, 101, 0.14);
+
+  --text-primary: #4B1038;
+  --text-secondary: #74395C;
+  --text-muted: #935D7F;
+
+  --border-subtle: rgba(165, 29, 101, 0.12);
+  --border-strong: rgba(165, 29, 101, 0.24);
+
+  --accent-primary: #A51D65;
+  --accent-bright: #D52B88;
+  --accent-vibrant: #D52B88;
+  --accent-soft: #F28CCB;
+  --accent-tint: #FCE3F1;
+  --accent-lavender: #C8A4D9;
+  --accent-text-on-fill: #FFFFFF;
+
+  --card-shadow: 0 6px 20px -8px rgba(103, 20, 63, 0.07);
+  --card-shadow-hover: 0 12px 28px -8px rgba(103, 20, 63, 0.12);
+  --input-bg: #FFFFFF;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-editorial {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    &:focus-visible {
+      outline: 2px solid var(--accent-vibrant);
+      outline-offset: 2px;
+    }
+  }
+}
+
+/* Subtle atmospheric background canvas with very gentle ambient motion */
+@keyframes ambientShift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.planner-canvas {
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(circle at 12% 10%, var(--bg-canvas-accent-1), transparent 42%),
+    radial-gradient(circle at 88% 18%, var(--bg-canvas-accent-2), transparent 44%),
+    radial-gradient(circle at 75% 88%, var(--bg-canvas-accent-1), transparent 40%);
+  background-size: 140% 140%;
+  animation: ambientShift 26s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .planner-canvas {
+    animation: none;
+  }
+}
+
+.planner-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--card-shadow);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms ease;
+}
+
+.planner-card-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--card-shadow-hover);
+  border-color: var(--border-strong);
+}
+
+.planner-input {
+  background-color: var(--input-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.planner-input:focus {
+  border-color: var(--accent-bright);
+  box-shadow: 0 0 0 3px rgba(213, 43, 136, 0.14);
+  outline: none;
+}
+
+.planner-input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.78;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(165, 29, 101, 0.22);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(165, 29, 101, 0.4);
+}

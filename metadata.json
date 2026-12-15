@@ -1,0 +1,6 @@
+{
+  "name": "My Dream Planner 2027",
+  "description": "An interactive personal 2027 digital life planner combining goals, daily scheduling, calendar, habits, wellness, finance, study, reading list, bucket list, vision board, and private journaling.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
