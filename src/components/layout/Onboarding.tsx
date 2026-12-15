@@ -5,6 +5,7 @@ import { usePlanner } from '../../context/PlannerContext';
 import type { GoalCategory, ThemeId } from '../../types/planner';
 import { CURATED_ASSETS, generateId, readAndCompressImage } from '../../utils/storage';
 import { getTodayISO } from '../../utils/plannerMath';
+import { SafeImage } from '../ui/SafeImage';
 
 const THEME_OPTIONS: {
   id: ThemeId;
@@ -250,7 +251,7 @@ export const Onboarding: React.FC = () => {
                   </span>
                   <div className="flex items-center gap-4">
                     {avatarUrl ? (
-                      <img
+                      <SafeImage
                         src={avatarUrl}
                         alt="Profile preview"
                         className="w-16 h-16 rounded-full object-cover border-2 border-[var(--accent-soft)]"

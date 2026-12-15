@@ -1,4 +1,5 @@
 import type {
+  CalendarEvent,
   CurrencyCode,
   DateFormatOption,
   ExpenseCategory,
@@ -6,6 +7,7 @@ import type {
   GoalItem,
   GoalStatus,
   HabitItem,
+  MonthlyPlanRecord,
 } from '../types/planner';
 
 export function formatDateISO(date: Date): string {
@@ -396,3 +398,157 @@ export function getDailyQuote(now: Date = new Date()): { text: string; author: s
   const dayIndex = Math.floor(now.getTime() / 86_400_000) % quotes.length;
   return quotes[Math.abs(dayIndex)];
 }
+
+export const MONTH_SHORT_NAMES = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
+] as const;
+
+export const MONTH_FULL_NAMES = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+] as const;
+
+export function getMonthKey(year: number, monthIndex0: number): string {
+  const normalized = new Date(year, monthIndex0, 1);
+  const y = normalized.getFullYear();
+  const m = String(normalized.getMonth() + 1).padStart(2, '0');
+  return `${y}-${m}`;
+}
+
+export function shiftMonthKey(monthKey: string, deltaMonths: number): string {
+  const [y, m] = monthKey.split('-').map(Number);
+  if (!y || !m) return monthKey;
+  return getMonthKey(y, m - 1 + deltaMonths);
+}
+
+export function formatMonthYearHeading(monthKey: string): string {
+  const [y, m] = monthKey.split('-').map(Number);
+  if (!y || !m || m < 1 || m > 12) return monthKey;
+  return `${MONTH_FULL_NAMES[m - 1]} ${y}`;
+}
+
+export interface MonthWeekRange {
+  weekNumber: number;
+  startDay: number;
+  endDay: number;
+  label: string;
+}
+
+/**
+ * Splits a month (YYYY-MM) into sequential 7-day planning weeks
+ * (e.g. Week 1: Jan 1–7, Week 2: Jan 8–14, ..., Week 5: Jan 29–31).
+ */
+export function getMonthWeeks(monthKey: string): MonthWeekRange[] {
+  const [y, m] = monthKey.split('-').map(Number);
+  if (!y || !m || m < 1 || m > 12) return [];
+  const daysInMonth = new Date(y, m, 0).getDate();
+  const shortMonth = MONTH_SHORT_NAMES[m - 1];
+  const weeks: MonthWeekRange[] = [];
+  let start = 1;
+  let weekNumber = 1;
+  while (start <= daysInMonth) {
+    const end = Math.min(daysInMonth, start + 6);
+    weeks.push({
+      weekNumber,
+      startDay: start,
+      endDay: end,
+      label:
+        start === end
+          ? `${shortMonth} ${start}`
+          : `${shortMonth} ${start}–${end}`,
+    });
+    start = end + 1;
+    weekNumber += 1;
+  }
+  return weeks;
+}
+
+export interface MonthlyOverviewStats {
+  completedPriorities: number;
+  totalPriorities: number;
+  completedMilestones: number;
+  totalMilestones: number;
+  completedWeeks: number;
+  totalWeeks: number;
+  completionPercent: number;
+  goalsDueCount: number;
+  eventsCount: number;
+  habitCheckinsCount: number;
+  monthlyExpenses: number;
+}
+
+export function calculateMonthlyOverviewStats(
+  plan: MonthlyPlanRecord,
+  goals: GoalItem[],
+  calendarEvents: CalendarEvent[],
+  habits: HabitItem[],
+  transactions: FinanceTransaction[],
+  monthKey: string
+): MonthlyOverviewStats {
+  const totalPriorities = plan.topPriorities.length;
+  const completedPriorities = plan.topPriorities.filter((p) => p.completed).length;
+
+  const totalMilestones = plan.keyDates.length;
+  const completedMilestones = plan.keyDates.filter((k) => k.completed).length;
+
+  const activeWeeks = plan.weeklyFocus.filter(
+    (w) => w.focusTitle.trim().length > 0 || w.notes.trim().length > 0 || w.completed
+  );
+  const totalWeeks = activeWeeks.length;
+  const completedWeeks = activeWeeks.filter((w) => w.completed).length;
+
+  const totalTrackable = totalPriorities + totalMilestones + totalWeeks;
+  const completedTrackable = completedPriorities + completedMilestones + completedWeeks;
+  const completionPercent =
+    totalTrackable === 0 ? 0 : Math.round((completedTrackable / totalTrackable) * 100);
+
+  const goalsDueCount = goals.filter((g) => g.targetDate.startsWith(monthKey)).length;
+  const eventsCount = calendarEvents.filter((ev) => ev.date.startsWith(monthKey)).length;
+
+  let habitCheckinsCount = 0;
+  for (const h of habits) {
+    for (const d of h.completedDates) {
+      if (d.startsWith(monthKey)) habitCheckinsCount += 1;
+    }
+  }
+
+  const monthlyExpenses = transactions
+    .filter((tx) => tx.type === 'expense' && tx.date.startsWith(monthKey))
+    .reduce((sum, tx) => sum + tx.amount, 0);
+
+  return {
+    completedPriorities,
+    totalPriorities,
+    completedMilestones,
+    totalMilestones,
+    completedWeeks,
+    totalWeeks,
+    completionPercent,
+    goalsDueCount,
+    eventsCount,
+    habitCheckinsCount,
+    monthlyExpenses,
+  };
+}
+

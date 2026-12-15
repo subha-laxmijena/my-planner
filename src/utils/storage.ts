@@ -87,6 +87,7 @@ export function createFreshPlannerData(name = 'Subha'): PlannerData {
     activeAffirmationId: DEFAULT_AFFIRMATIONS[0].id,
     goals: [],
     dailyPlans: {},
+    monthlyPlans: {},
     calendarEvents: [],
     habits: [],
     wellnessLogs: {},
@@ -315,10 +316,14 @@ export function savePlannerData(data: PlannerData): void {
 }
 
 /**
- * Compresses an uploaded image file to a crisp, storage-friendly JPEG/WebP data URL
- * so personal photos persist reliably in localStorage and JSON backups without hitting quota limits.
+ * Compresses an uploaded image file and uploads it to private cloud media storage (/api/media)
+ * when the user is signed in, so personal photographs sync seamlessly across all devices.
  */
-export function readAndCompressImage(file: File, maxDimension = 900, quality = 0.82): Promise<string> {
+export function readAndCompressImage(
+  file: File,
+  maxDimension = 900,
+  quality = 0.82
+): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onerror = () => reject(new Error('Could not read selected image file.'));
@@ -329,7 +334,7 @@ export function readAndCompressImage(file: File, maxDimension = 900, quality = 0
         return;
       }
       const img = new Image();
-      img.onload = () => {
+      img.onload = async () => {
         const scale = Math.min(1, maxDimension / Math.max(img.width, img.height));
         const width = Math.max(1, Math.round(img.width * scale));
         const height = Math.max(1, Math.round(img.height * scale));
@@ -337,12 +342,32 @@ export function readAndCompressImage(file: File, maxDimension = 900, quality = 0
         canvas.width = width;
         canvas.height = height;
         const ctx = canvas.getContext('2d');
-        if (!ctx) {
-          resolve(result);
-          return;
+        const compressedDataUrl = ctx
+          ? (() => {
+              ctx.drawImage(img, 0, 0, width, height);
+              return canvas.toDataURL('image/jpeg', quality);
+            })()
+          : result;
+
+        try {
+          const { auth, authFetch } = await import('../lib/firebase');
+          if (auth.currentUser) {
+            const res = await authFetch('/api/media', {
+              method: 'POST',
+              body: JSON.stringify({ dataUrl: compressedDataUrl }),
+            });
+            if (res.ok) {
+              const json = (await res.json()) as { url?: string };
+              if (json.url) {
+                resolve(json.url);
+                return;
+              }
+            }
+          }
+        } catch {
+          // Offline or unauthenticated fallback to compressed data URL
         }
-        ctx.drawImage(img, 0, 0, width, height);
-        resolve(canvas.toDataURL('image/jpeg', quality));
+        resolve(compressedDataUrl);
       };
       img.onerror = () => resolve(result);
       img.src = result;

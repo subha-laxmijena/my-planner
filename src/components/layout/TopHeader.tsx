@@ -1,6 +1,9 @@
 import React, { useMemo, useRef, useState, useEffect } from 'react';
 import {
   Bell,
+  Cloud,
+  CloudAlert,
+  Loader2,
   Menu,
   Palette,
   Search,
@@ -18,6 +21,7 @@ import {
 } from '../../utils/plannerMath';
 import type { ThemeId } from '../../types/planner';
 import { PWAInstallButton } from '../ui/PWAInstallButton';
+import { SafeImage } from '../ui/SafeImage';
 
 interface TopHeaderProps {
   onOpenMobileMenu: () => void;
@@ -34,7 +38,7 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
   onOpenMobileMenu,
   onOpenSearch,
 }) => {
-  const { data, setTheme, setActivePage, getDailyPlan } = usePlanner();
+  const { data, setTheme, setActivePage, getDailyPlan, saveStatus, retrySave } = usePlanner();
   const [notifOpen, setNotifOpen] = useState(false);
   const [themeOpen, setThemeOpen] = useState(false);
 
@@ -148,8 +152,39 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
           </div>
         </div>
 
-        {/* Right: Install App, Search, Notifications, Theme/Settings, Avatar */}
+        {/* Right: Cloud Save Indicator, Install App, Search, Notifications, Theme/Settings, Avatar */}
         <div className="flex items-center gap-0.5 sm:gap-2 shrink-0">
+          {saveStatus === 'saving' && (
+            <span
+              role="status"
+              className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs text-[var(--text-muted)] whitespace-nowrap"
+            >
+              <Loader2 className="w-3.5 h-3.5 animate-spin text-[var(--accent-primary)]" />
+              Saving&hellip;
+            </span>
+          )}
+          {saveStatus === 'saved' && (
+            <span
+              role="status"
+              className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs text-[var(--text-muted)] whitespace-nowrap"
+            >
+              <Cloud className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
+              Saved
+            </span>
+          )}
+          {(saveStatus === 'error' || saveStatus === 'offline') && (
+            <button
+              type="button"
+              onClick={() => retrySave()}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium text-[#C1125B] bg-[#C1125B]/10 hover:bg-[#C1125B]/15 whitespace-nowrap"
+            >
+              <CloudAlert className="w-3.5 h-3.5 shrink-0" />
+              <span className="hidden sm:inline">
+                {saveStatus === 'offline' ? 'Offline · Retry' : 'Unable to save · Retry'}
+              </span>
+            </button>
+          )}
+
           <PWAInstallButton variant="header" />
 
           <button
@@ -301,10 +336,9 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
             className="ml-1 flex items-center gap-2.5 pl-1 pr-2 py-1 rounded-xl hover:bg-[var(--bg-muted)] transition-colors"
           >
             {data.profile.avatarUrl ? (
-              <img
+              <SafeImage
                 src={data.profile.avatarUrl}
                 alt={data.profile.name}
-                referrerPolicy="no-referrer"
                 className="w-8 h-8 rounded-full object-cover border border-[var(--border-strong)]"
               />
             ) : (

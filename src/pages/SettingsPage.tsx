@@ -10,6 +10,8 @@ import {
 import { usePlanner } from '../context/PlannerContext';
 import { Modal } from '../components/ui/Modal';
 import { PWAInstallButton } from '../components/ui/PWAInstallButton';
+import { SafeImage } from '../components/ui/SafeImage';
+import { AccountSettingsSection } from '../components/settings/AccountSettingsSection';
 import { readAndCompressImage } from '../utils/storage';
 import type { CurrencyCode, DateFormatOption, ThemeId } from '../types/planner';
 
@@ -133,7 +135,7 @@ export const SettingsPage: React.FC = () => {
 
         <div className="flex flex-wrap items-center gap-4">
           {profile.avatarUrl ? (
-            <img
+            <SafeImage
               src={profile.avatarUrl}
               alt={profile.name}
               className="w-16 h-16 rounded-full object-cover border-2 border-[var(--accent-soft)]"
@@ -357,6 +359,9 @@ export const SettingsPage: React.FC = () => {
         </div>
       </section>
 
+      {/* ACCOUNT & CLOUD SYNC SECURITY */}
+      <AccountSettingsSection />
+
       {/* INSTALL AS APP (PWA) */}
       <section className="planner-card rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
@@ -377,7 +382,7 @@ export const SettingsPage: React.FC = () => {
             Backup &amp; Data Privacy
           </h3>
           <p className="text-xs text-[var(--text-muted)] mt-0.5">
-            All data is stored privately on your device. Export a backup anytime to keep your 2027 archive safe.
+            Your planner syncs privately to your cloud account across devices. Export an extra JSON snapshot anytime for your personal archive.
           </p>
         </div>
 

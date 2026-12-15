@@ -110,6 +110,43 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ open, onCl
       }
     }
 
+    for (const [monthKey, mPlan] of Object.entries(data.monthlyPlans ?? {})) {
+      if (
+        mPlan.theme.toLowerCase().includes(q) ||
+        mPlan.mantra.toLowerCase().includes(q)
+      ) {
+        hits.push({
+          id: `mp-theme-${monthKey}`,
+          title: mPlan.theme || mPlan.mantra,
+          section: 'Monthly Planner',
+          page: 'monthly-planner',
+          meta: monthKey,
+        });
+      }
+      for (const p of mPlan.topPriorities) {
+        if (p.title.toLowerCase().includes(q) || p.category.toLowerCase().includes(q)) {
+          hits.push({
+            id: `mp-prio-${p.id}`,
+            title: p.title,
+            section: 'Monthly Planner',
+            page: 'monthly-planner',
+            meta: `${monthKey} · ${p.category}`,
+          });
+        }
+      }
+      for (const k of mPlan.keyDates) {
+        if (k.title.toLowerCase().includes(q)) {
+          hits.push({
+            id: `mp-key-${k.id}`,
+            title: k.title,
+            section: 'Monthly Planner',
+            page: 'monthly-planner',
+            meta: `${k.tag} · ${k.date}`,
+          });
+        }
+      }
+    }
+
     return hits.slice(0, 15);
   }, [data, query]);
 

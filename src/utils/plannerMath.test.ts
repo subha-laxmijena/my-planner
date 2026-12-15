@@ -7,6 +7,11 @@ import {
   calculateSleepDuration,
   getTimeBasedGreeting,
   deriveGoalStatus,
+  getMonthKey,
+  shiftMonthKey,
+  formatMonthYearHeading,
+  getMonthWeeks,
+  calculateMonthlyOverviewStats,
 } from './plannerMath';
 
 test('getTimeBasedGreeting returns accurate greeting by hour', () => {
@@ -115,4 +120,118 @@ test('deriveGoalStatus maps progress percentage accurately', () => {
   assert.equal(deriveGoalStatus(0), 'Not Started');
   assert.equal(deriveGoalStatus(45), 'In Progress');
   assert.equal(deriveGoalStatus(100), 'Completed');
+});
+
+test('shiftMonthKey and formatMonthYearHeading handle year rollovers cleanly', () => {
+  assert.equal(getMonthKey(2027, 0), '2027-01');
+  assert.equal(shiftMonthKey('2027-01', -1), '2026-12');
+  assert.equal(shiftMonthKey('2027-12', 1), '2028-01');
+  assert.equal(formatMonthYearHeading('2027-05'), 'May 2027');
+});
+
+test('getMonthWeeks generates accurate week spans for 28, 29, and 31-day months', () => {
+  const feb2027 = getMonthWeeks('2027-02');
+  assert.equal(feb2027.length, 4);
+  assert.equal(feb2027[3].label, 'Feb 22–28');
+
+  const feb2028Leap = getMonthWeeks('2028-02');
+  assert.equal(feb2028Leap.length, 5);
+  assert.equal(feb2028Leap[4].label, 'Feb 29');
+
+  const jan2027 = getMonthWeeks('2027-01');
+  assert.equal(jan2027.length, 5);
+  assert.equal(jan2027[0].label, 'Jan 1–7');
+  assert.equal(jan2027[4].label, 'Jan 29–31');
+});
+
+test('calculateMonthlyOverviewStats aggregates priorities, milestones, weeks, and linked month metrics', () => {
+  const stats = calculateMonthlyOverviewStats(
+    {
+      monthKey: '2027-03',
+      theme: 'Spring Clarity',
+      mantra: 'Steady steps.',
+      topPriorities: [
+        { id: 'p1', title: 'Finish capstone', category: 'Academic', priority: 'High', completed: true },
+        { id: 'p2', title: 'Run 40km', category: 'Health', priority: 'Medium', completed: false },
+      ],
+      weeklyFocus: [
+        { weekNumber: 1, focusTitle: 'Research sprint', notes: '', completed: true },
+        { weekNumber: 2, focusTitle: '', notes: '', completed: false },
+      ],
+      keyDates: [
+        { id: 'k1', date: '2027-03-15', title: 'Draft review', tag: 'Deadline', completed: true },
+      ],
+      habitFocus: 'Morning reading',
+      wins: '',
+      lessons: '',
+      monthRating: 4,
+    },
+    [
+      {
+        id: 'g1',
+        title: 'Graduate with honors',
+        description: '',
+        category: 'Academic Goals',
+        targetDate: '2027-03-28',
+        priority: 'High',
+        progress: 60,
+        status: 'In Progress',
+        notes: '',
+        milestones: [],
+        createdAt: '2027-01-01',
+      },
+    ],
+    [
+      {
+        id: 'e1',
+        title: 'Viva presentation',
+        date: '2027-03-20',
+        category: 'Academic',
+        description: '',
+      },
+    ],
+    [
+      {
+        id: 'h1',
+        name: 'Read 20 pages',
+        icon: 'BookOpen',
+        category: 'Evening',
+        frequency: 'Daily',
+        completedDates: ['2027-03-01', '2027-03-02', '2027-02-28'],
+        createdAt: '2027-01-01',
+      },
+    ],
+    [
+      {
+        id: 't1',
+        type: 'expense',
+        amount: 2400,
+        date: '2027-03-05',
+        category: 'Food',
+        description: 'Groceries',
+        paymentMethod: 'UPI',
+      },
+      {
+        id: 't2',
+        type: 'expense',
+        amount: 1000,
+        date: '2027-02-10',
+        category: 'Food',
+        description: 'Last month',
+        paymentMethod: 'UPI',
+      },
+    ],
+    '2027-03'
+  );
+
+  // Trackable: 2 priorities (1 done) + 1 milestone (1 done) + 1 active week (1 done) = 3/4 = 75%
+  assert.equal(stats.completedPriorities, 1);
+  assert.equal(stats.totalPriorities, 2);
+  assert.equal(stats.completedMilestones, 1);
+  assert.equal(stats.completedWeeks, 1);
+  assert.equal(stats.completionPercent, 75);
+  assert.equal(stats.goalsDueCount, 1);
+  assert.equal(stats.eventsCount, 1);
+  assert.equal(stats.habitCheckinsCount, 2);
+  assert.equal(stats.monthlyExpenses, 2400);
 });

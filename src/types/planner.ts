@@ -2,6 +2,7 @@ export type NavPageId =
   | 'home'
   | 'goals'
   | 'daily-planner'
+  | 'monthly-planner'
   | 'calendar'
   | 'habits'
   | 'wellness'
@@ -132,6 +133,50 @@ export interface DailyPlanRecord {
   reminders: string[];
   notes: string;
   reflection: string;
+}
+
+export type MonthlyPriorityCategory =
+  | 'Personal'
+  | 'Career'
+  | 'Academic'
+  | 'Finance'
+  | 'Health'
+  | 'Lifestyle';
+
+export interface MonthlyTaskItem {
+  id: string;
+  title: string;
+  category: MonthlyPriorityCategory;
+  priority: PriorityLevel;
+  completed: boolean;
+}
+
+export interface WeeklyFocusItem {
+  weekNumber: number; // 1..5
+  focusTitle: string;
+  notes: string;
+  completed: boolean;
+}
+
+export interface MonthlyMilestoneItem {
+  id: string;
+  date: string; // YYYY-MM-DD
+  title: string;
+  tag: 'Milestone' | 'Deadline' | 'Event' | 'Personal';
+  completed: boolean;
+}
+
+export interface MonthlyPlanRecord {
+  monthKey: string; // YYYY-MM
+  theme: string;
+  mantra: string;
+  topPriorities: MonthlyTaskItem[];
+  weeklyFocus: WeeklyFocusItem[];
+  keyDates: MonthlyMilestoneItem[];
+  habitFocus: string;
+  wins: string;
+  lessons: string;
+  monthRating: number; // 0-5
 }
 
 export type CalendarEventCategory =
@@ -368,6 +413,7 @@ export interface PlannerData {
   activeAffirmationId: string;
   goals: GoalItem[];
   dailyPlans: Record<string, DailyPlanRecord>;
+  monthlyPlans: Record<string, MonthlyPlanRecord>;
   calendarEvents: CalendarEvent[];
   habits: HabitItem[];
   wellnessLogs: Record<string, WellnessDayLog>;
